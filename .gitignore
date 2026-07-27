@@ -1,0 +1,24 @@
+node_modules/
+unpackage/
+.hbuilderx/
+.DS_Store
+
+# IDE metadata
+.idea/
+server/.idea/
+
+# Local secrets
+server/src/main/resources/application-local.yml
+
+# Backend build/runtime output
+server/target*/
+server/*.log
+server/uploads/
+
+# Generated working files
+.codex_ppt_tmp/
+.codex_report_assets/
+__pycache__/
+*.py[cod]
+*.inspect.ndjson
+docs/即时聊天APP-答辩PPT/

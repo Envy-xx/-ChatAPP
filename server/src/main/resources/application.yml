@@ -1,0 +1,55 @@
+server:
+  port: 8080
+  address: 0.0.0.0
+spring:
+  config:
+    import: optional:classpath:application-local.yml
+  application:
+    name: instant-chat-server
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/instant_chat_app?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+app:
+  jwt:
+    secret: instant-chat-app-course-design-secret-key-please-change
+    expire-hours: 168
+  upload:
+    path: uploads
+    url-prefix: /uploads
+  qiniu:
+    enabled: ${QINIU_ENABLED:true}
+    access-key: ${QINIU_ACCESS_KEY:}
+    secret-key: ${QINIU_SECRET_KEY:}
+    bucket: ${QINIU_BUCKET:skyxx}
+    domain: ${QINIU_DOMAIN:}
+    private-bucket: ${QINIU_PRIVATE_BUCKET:true}
+    download-expire-seconds: ${QINIU_DOWNLOAD_EXPIRE_SECONDS:604800}
+  sms:
+    enabled: ${ALIYUN_SMS_ENABLED:false}
+    region-id: ${ALIYUN_SMS_REGION_ID:cn-hangzhou}
+    access-key-id: ${ALIYUN_SMS_ACCESS_KEY_ID:}
+    access-key-secret: ${ALIYUN_SMS_ACCESS_KEY_SECRET:}
+    sign-name: ${ALIYUN_SMS_SIGN_NAME:闪聊APP}
+    template-code: ${ALIYUN_SMS_TEMPLATE_CODE:100001}
+    register-login-template-code: ${ALIYUN_SMS_REGISTER_LOGIN_TEMPLATE_CODE:100001}
+    change-phone-template-code: ${ALIYUN_SMS_CHANGE_PHONE_TEMPLATE_CODE:100002}
+    reset-password-template-code: ${ALIYUN_SMS_RESET_PASSWORD_TEMPLATE_CODE:100003}
+    bind-new-phone-template-code: ${ALIYUN_SMS_BIND_NEW_PHONE_TEMPLATE_CODE:100004}
+    verify-bind-phone-template-code: ${ALIYUN_SMS_VERIFY_BIND_PHONE_TEMPLATE_CODE:100005}
+    expire-minutes: ${ALIYUN_SMS_EXPIRE_MINUTES:5}
+    resend-interval-seconds: ${ALIYUN_SMS_RESEND_INTERVAL_SECONDS:60}
